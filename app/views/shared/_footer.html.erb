@@ -1,0 +1,47 @@
+<footer class="mt-auto bg-dark text-light pt-5 pb-4 border-top border-secondary">
+  <div class="container">
+
+    <div class="row text-center">
+
+      <!-- Column 1: Quick Links -->
+      <div class="col-md-4 mb-4">
+        <h5 class="fw-bold">Quick Links</h5>
+        <ul class="list-unstyled">
+          <li>
+            <%= link_to "Home", root_path, class: "text-decoration-none text-light" %> |
+            <%= link_to "Posts", posts_path, class: "text-decoration-none text-light" %>
+
+
+          </li>
+        </ul>
+      </div>
+
+
+      <!-- Column 2: Social Icons -->
+      <div class="col-md-4 mb-4">
+        <h5 class="fw-bold">Follow Me</h5>
+
+        <div class="d-flex justify-content-center gap-3 mt-2">
+
+          <%= link_to "https://github.com/edwardmwinamilaalexander", class: "text-light fs-4", target: "_blank" do %>
+            <i class="bi bi-github"></i>
+          <% end %>
+
+          <%= link_to "https://www.linkedin.com/in/ema24/", class: "text-light fs-4", target: "_blank" do %>
+            <i class="bi bi-linkedin"></i>
+          <% end %>
+
+        </div>
+      </div>
+
+
+      <!-- Column 3: Copyright -->
+      <div class="col-md-4 mb-4">
+        <h5 class="fw-bold">© <%= Time.current.year %> EdRailsBlog</h5>
+        <p class="text-muted mb-0">All rights reserved.</p>
+      </div>
+
+    </div>
+
+  </div>
+</footer>

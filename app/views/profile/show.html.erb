@@ -1,0 +1,48 @@
+
+<h2 class="display-6">Profile</h2>
+
+
+<div class="mb-4">
+  <p><strong>Email:</strong> <%= current_user.email %></p>
+  <p><strong>Member since:</strong> <%= current_user.created_at.strftime("%d %B %Y") %></p>
+</div>
+
+<hr>
+
+
+<h3 class="display-6">My Posts</h3>
+
+<% if @posts.present? && @posts.any? %>
+  <ul class="list-group mb-4">
+    <% @posts.each do |post| %>
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <%= link_to post.title, post_path(post) %>
+
+        <span>
+          <%= link_to "Edit", edit_post_path(post), class: "btn btn-sm btn-outline-primary me-2" %>
+          <%= link_to "Delete", post_path(post),
+                      method: :delete,
+                      data: { turbo_confirm: "Are you sure?" },
+                      class: "btn btn-sm btn-outline-danger" %>
+        </span>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>You haven't written any posts yet.</p>
+<% end %>
+
+<hr>
+
+<h3 class="display-6">Account Settings</h3>
+
+<div class="d-flex gap-3">
+  <%= link_to "Edit Account", edit_user_registration_path, class: "btn btn-secondary" %>
+  <%= link_to "Change Password", edit_user_registration_path, class: "btn btn-warning" %>
+
+  <%= button_to "Logout",
+                destroy_user_session_path,
+                method: :delete,
+                form: { data: { turbo: true } },
+                class: "btn btn-danger" %>
+</div>

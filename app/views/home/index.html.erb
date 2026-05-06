@@ -1,0 +1,74 @@
+<!-- HERO SECTION -->
+<div class="bg-light p-5 rounded-3 mb-5">
+  <div class="container py-5">
+    <h1 class="display-4 fw-bold">Welcome to EdRailsBlog</h1>
+    <p class="lead">
+      A simple blog built with Rails 8, Devise authentication, and Bootstrap 5.
+    </p>
+
+    <div class="mt-4">
+      <% if user_signed_in? %>
+        <%= link_to "View Posts", posts_path, class: "btn btn-primary btn-lg me-2" %>
+        <%= link_to "New Post", new_post_path, class: "btn btn-success btn-lg" %>
+      <% else %>
+        <%= link_to "View Posts", posts_path, class: "btn btn-primary btn-lg me-2" %>
+        <%= link_to "Register", new_user_registration_path, class: "btn btn-success btn-lg" %>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+
+<!-- RECENT POSTS -->
+<div class="container mb-5">
+
+  <h2 class="display-6 mb-4">Recent posts</h2>
+
+
+  <% if @recent_posts.present? && @recent_posts.any? %>
+
+    <div class="list-group">
+      <% @recent_posts.each do |post| %>
+        <a href="<%= post_path(post) %>" class="list-group-item list-group-item-action py-3">
+
+          <h5 class="mb-1 fw-semibold"><%= post.title %></h5>
+
+          <p class="mb-1 text-muted">
+            <%= truncate(post.content, length: 120) %>
+          </p>
+
+          <small class="text-secondary d-block">
+            <% if post.user.present? %>
+              By <%= post.user.email.split("@").first.capitalize %> •
+            <% else %>
+              By Unknown •
+            <% end %>
+            <%= time_ago_in_words(post.created_at) %> ago
+          </small>
+
+
+        </a>
+      <% end %>
+    </div>
+    <!-- KAMINARI PAGINATION -->
+    <nav class="pagination is-centered mt-4" role="navigation" aria-label="pagination">
+      <%= paginate @recent_posts %>
+    </nav>
+
+  <% else %>
+    <p class="text-muted">No posts yet. Be the first to write one!</p>
+  <% end %>
+</div>
+
+
+<!-- ABOUT SECTION -->
+<div class="container mb-5">
+  <h2 class="display-6 mb-3">About This Blog</h2>
+
+
+  <p class="text-muted fs-5">
+    This is a simple Ruby on Rails blog where users can create posts, comment,
+    and manage their accounts. It’s built with Rails 8, Devise for authentication,
+    and Bootstrap 5 for a clean, modern UI.
+  </p>
+</div>
